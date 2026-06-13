@@ -1,0 +1,102 @@
+{
+  "customers": [
+    {
+      "id": "cus-001",
+      "name": "林女士",
+      "phone": "13800000001",
+      "address": "锦江区春熙路附近",
+      "note": "希望预约傍晚时间"
+    },
+    {
+      "id": "cus-1b6f8b27-a9e6-4de8-9b4a-d4817d7ebe4c",
+      "name": "周先生",
+      "phone": "13900000002",
+      "address": "武侯区桐梓林",
+      "note": ""
+    }
+  ],
+  "pets": [
+    {
+      "id": "pet-001",
+      "customerId": "cus-001",
+      "name": "小橘",
+      "species": "猫",
+      "breed": "橘猫",
+      "age": "9岁",
+      "weight": "5kg"
+    },
+    {
+      "id": "pet-11d79f5f-f51b-452c-b8cc-04301c0e2e62",
+      "customerId": "cus-1b6f8b27-a9e6-4de8-9b4a-d4817d7ebe4c",
+      "name": "豆豆",
+      "species": "狗",
+      "breed": "柯基",
+      "age": "11岁",
+      "weight": "12kg"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-001",
+      "customerId": "cus-001",
+      "petId": "pet-001",
+      "packageId": "comfort",
+      "appointmentAt": "2026-06-13T17:00",
+      "pickupMethod": "上门接送",
+      "ceremonyRoom": "静安告别间",
+      "status": "scheduled",
+      "amount": 1680,
+      "paidAmount": 500,
+      "createdAt": "2026-06-12T10:00:00.000Z",
+      "updatedAt": "2026-06-12T10:00:00.000Z"
+    },
+    {
+      "id": "ord-0af4dc8c-2942-4f26-8453-308dc72c9286",
+      "customerId": "cus-1b6f8b27-a9e6-4de8-9b4a-d4817d7ebe4c",
+      "petId": "pet-11d79f5f-f51b-452c-b8cc-04301c0e2e62",
+      "packageId": "basic",
+      "appointmentAt": "2026-06-14T09:30",
+      "pickupMethod": "上门接送",
+      "ceremonyRoom": "松云告别间",
+      "status": "scheduled",
+      "amount": 980,
+      "paidAmount": 300,
+      "createdAt": "2026-06-12T13:56:19.297Z",
+      "updatedAt": "2026-06-12T13:56:19.297Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-001",
+      "orderId": "ord-001",
+      "amount": 500,
+      "method": "微信",
+      "paidAt": "2026-06-12T10:30:00.000Z",
+      "note": "预约定金"
+    },
+    {
+      "id": "pay-604ee1c9-efff-4e42-b077-b5a10e6bac65",
+      "orderId": "ord-0af4dc8c-2942-4f26-8453-308dc72c9286",
+      "amount": 300,
+      "method": "支付宝",
+      "paidAt": "2026-06-12T13:56:19.297Z",
+      "note": "预约收款"
+    }
+  ],
+  "followUps": [
+    {
+      "id": "fol-001",
+      "orderId": "ord-001",
+      "type": "care",
+      "content": "已确认上门时间，提醒家属准备常用毯子和照片。",
+      "createdAt": "2026-06-12T11:00:00.000Z"
+    },
+    {
+      "id": "fol-1ebbc742-f3a2-42ae-af36-8f031a5be9b4",
+      "orderId": "ord-0af4dc8c-2942-4f26-8453-308dc72c9286",
+      "type": "care",
+      "content": "家属希望保留爪印并安排上午接送。",
+      "createdAt": "2026-06-12T13:56:19.297Z"
+    }
+  ]
+}

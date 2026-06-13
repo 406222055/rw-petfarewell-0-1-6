@@ -1,0 +1,13 @@
+{
+  "name": "rw-petfarewell-backend",
+  "version": "1.0.0",
+  "description": "宠物善终机构服务管理系统后端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}
