@@ -13,6 +13,13 @@
       "phone": "13900000002",
       "address": "武侯区桐梓林",
       "note": ""
+    },
+    {
+      "id": "cus-003",
+      "name": "陈阿姨",
+      "phone": "13700000003",
+      "address": "青羊区宽窄巷子",
+      "note": "对猫毛过敏，家中还有一只老年犬"
     }
   ],
   "pets": [
@@ -33,6 +40,42 @@
       "breed": "柯基",
       "age": "11岁",
       "weight": "12kg"
+    },
+    {
+      "id": "pet-002",
+      "customerId": "cus-001",
+      "name": "小白",
+      "species": "猫",
+      "breed": "布偶猫",
+      "age": "12岁",
+      "weight": "4.5kg"
+    },
+    {
+      "id": "pet-003",
+      "customerId": "cus-001",
+      "name": "团团",
+      "species": "狗",
+      "breed": "比熊",
+      "age": "14岁",
+      "weight": "6kg"
+    },
+    {
+      "id": "pet-004",
+      "customerId": "cus-003",
+      "name": "奶茶",
+      "species": "猫",
+      "breed": "英短银渐层",
+      "age": "8岁",
+      "weight": "4.2kg"
+    },
+    {
+      "id": "pet-005",
+      "customerId": "cus-003",
+      "name": "糯米",
+      "species": "狗",
+      "breed": "中华田园犬",
+      "age": "15岁",
+      "weight": "10kg"
     }
   ],
   "orders": [
@@ -63,6 +106,62 @@
       "paidAmount": 300,
       "createdAt": "2026-06-12T13:56:19.297Z",
       "updatedAt": "2026-06-12T13:56:19.297Z"
+    },
+    {
+      "id": "ord-002",
+      "customerId": "cus-001",
+      "petId": "pet-002",
+      "packageId": "basic",
+      "appointmentAt": "2025-11-20T15:00",
+      "pickupMethod": "到店送别",
+      "ceremonyRoom": "松云告别间",
+      "status": "completed",
+      "amount": 980,
+      "paidAmount": 980,
+      "createdAt": "2025-11-19T09:00:00.000Z",
+      "updatedAt": "2025-11-21T11:00:00.000Z"
+    },
+    {
+      "id": "ord-003",
+      "customerId": "cus-001",
+      "petId": "pet-003",
+      "packageId": "memorial",
+      "appointmentAt": "2024-08-10T10:00",
+      "pickupMethod": "上门接送",
+      "ceremonyRoom": "静安告别间",
+      "status": "completed",
+      "amount": 2680,
+      "paidAmount": 2680,
+      "createdAt": "2024-08-09T08:30:00.000Z",
+      "updatedAt": "2024-08-11T14:00:00.000Z"
+    },
+    {
+      "id": "ord-004",
+      "customerId": "cus-003",
+      "petId": "pet-004",
+      "packageId": "comfort",
+      "appointmentAt": "2026-06-15T14:00",
+      "pickupMethod": "到店送别",
+      "ceremonyRoom": "松云告别间",
+      "status": "scheduled",
+      "amount": 1680,
+      "paidAmount": 600,
+      "createdAt": "2026-06-11T16:20:00.000Z",
+      "updatedAt": "2026-06-11T16:20:00.000Z"
+    },
+    {
+      "id": "ord-005",
+      "customerId": "cus-003",
+      "petId": "pet-005",
+      "packageId": "memorial",
+      "appointmentAt": "2025-03-22T09:00",
+      "pickupMethod": "上门接送",
+      "ceremonyRoom": "静安告别间",
+      "status": "completed",
+      "amount": 2680,
+      "paidAmount": 2680,
+      "createdAt": "2025-03-21T10:00:00.000Z",
+      "updatedAt": "2025-03-23T16:30:00.000Z"
     }
   ],
   "payments": [
@@ -81,6 +180,46 @@
       "method": "支付宝",
       "paidAt": "2026-06-12T13:56:19.297Z",
       "note": "预约收款"
+    },
+    {
+      "id": "pay-002",
+      "orderId": "ord-002",
+      "amount": 980,
+      "method": "现金",
+      "paidAt": "2025-11-20T16:00:00.000Z",
+      "note": "到店支付尾款"
+    },
+    {
+      "id": "pay-003",
+      "orderId": "ord-003",
+      "amount": 1000,
+      "method": "微信",
+      "paidAt": "2024-08-09T09:00:00.000Z",
+      "note": "定金"
+    },
+    {
+      "id": "pay-004",
+      "orderId": "ord-003",
+      "amount": 1680,
+      "method": "银行卡",
+      "paidAt": "2024-08-10T12:00:00.000Z",
+      "note": "仪式后支付尾款"
+    },
+    {
+      "id": "pay-005",
+      "orderId": "ord-004",
+      "amount": 600,
+      "method": "微信",
+      "paidAt": "2026-06-11T17:00:00.000Z",
+      "note": "预约定金"
+    },
+    {
+      "id": "pay-006",
+      "orderId": "ord-005",
+      "amount": 2680,
+      "method": "支付宝",
+      "paidAt": "2025-03-22T11:00:00.000Z",
+      "note": "仪式当日付清全款"
     }
   ],
   "followUps": [
@@ -97,6 +236,48 @@
       "type": "care",
       "content": "家属希望保留爪印并安排上午接送。",
       "createdAt": "2026-06-12T13:56:19.297Z"
+    },
+    {
+      "id": "fol-002",
+      "orderId": "ord-002",
+      "type": "care",
+      "content": "家属情绪稳定，仪式过程顺利，已领取骨灰和纪念相框。",
+      "createdAt": "2025-11-20T18:00:00.000Z"
+    },
+    {
+      "id": "fol-003",
+      "orderId": "ord-003",
+      "type": "care",
+      "content": "团团陪伴林女士14年，家属特别定制了纪念视频和爪印留念。",
+      "createdAt": "2024-08-09T10:00:00.000Z"
+    },
+    {
+      "id": "fol-004",
+      "orderId": "ord-003",
+      "type": "memorial",
+      "content": "纪念视频已制作完成并邮寄给家属，家属确认已收到。",
+      "createdAt": "2024-08-18T14:00:00.000Z"
+    },
+    {
+      "id": "fol-005",
+      "orderId": "ord-004",
+      "type": "care",
+      "content": "家属告知家中还有老年犬糯米，需注意家属情绪。",
+      "createdAt": "2026-06-11T17:30:00.000Z"
+    },
+    {
+      "id": "fol-006",
+      "orderId": "ord-005",
+      "type": "care",
+      "content": "糯米为陈阿姨家中陪伴15年的老犬，家属对仪式细节要求较高。",
+      "createdAt": "2025-03-21T11:00:00.000Z"
+    },
+    {
+      "id": "fol-007",
+      "orderId": "ord-005",
+      "type": "memorial",
+      "content": "定制骨灰罐和纪念视频均已交付，家属表示非常满意。",
+      "createdAt": "2025-03-28T10:00:00.000Z"
     }
   ]
 }

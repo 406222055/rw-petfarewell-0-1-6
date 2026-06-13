@@ -15,6 +15,10 @@
             <h1>rw-petfarewell</h1>
           </div>
           <div class="top-actions">
+            <nav class="view-tabs">
+              <button class="view-tab active" data-view="orders">服务订单</button>
+              <button class="view-tab" data-view="customers">家属档案</button>
+            </nav>
             <button class="icon-btn" id="refreshBtn" title="刷新数据" aria-label="刷新数据">
               <span>↻</span>
             </button>
@@ -40,7 +44,7 @@
           </article>
         </section>
 
-        <section class="content-grid">
+        <section class="content-grid" id="ordersView">
           <aside class="panel intake-panel">
             <div class="panel-heading">
               <h2>新增服务预约</h2>
@@ -129,6 +133,44 @@
             </div>
             <div id="orderList" class="order-list"></div>
           </section>
+        </section>
+
+        <section id="customersView" class="customers-view" style="display:none;">
+          <div class="panel customer-search-panel">
+            <div class="panel-heading">
+              <h2>家属搜索</h2>
+            </div>
+            <div class="customer-search-body">
+              <input id="customerSearch" type="search" placeholder="输入姓名或手机号搜索" aria-label="搜索家属" />
+              <div id="customerSearchResults" class="customer-search-results"></div>
+            </div>
+          </div>
+
+          <div id="customerProfile" class="customer-profile" style="display:none;">
+            <div class="panel">
+              <div class="panel-heading">
+                <h2 id="profileName">-</h2>
+                <button class="icon-btn" id="profileClose" title="关闭档案" aria-label="关闭档案">×</button>
+              </div>
+              <div class="profile-info">
+                <dl id="profileContact"></dl>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <h2>名下宠物</h2>
+              </div>
+              <div id="profilePets" class="profile-pets"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <h2>历次订单</h2>
+              </div>
+              <div id="profileOrders" class="profile-orders"></div>
+            </div>
+          </div>
         </section>
       </section>
     </main>

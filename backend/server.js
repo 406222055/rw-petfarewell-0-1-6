@@ -182,6 +182,19 @@ function buildOrderView(store, order) {
   };
 }
 
+function getCustomerProfile(store, customerId) {
+  const customer = store.customers.find(item => item.id === customerId);
+  if (!customer) {
+    throw new Error('家属不存在');
+  }
+  const pets = store.pets.filter(item => item.customerId === customerId);
+  const orders = store.orders
+    .filter(item => item.customerId === customerId)
+    .map(order => buildOrderView(store, order))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  return { customer, pets, orders };
+}
+
 function getDashboard(store) {
   const orders = store.orders.map(order => buildOrderView(store, order));
   const activeOrders = orders.filter(order => !['completed', 'cancelled'].includes(order.status));
@@ -380,6 +393,26 @@ async function route(req, res) {
 
     if (method === 'GET' && url.pathname === '/api/dashboard') {
       sendJson(res, 200, getDashboard(store));
+      return;
+    }
+
+    if (method === 'GET' && url.pathname === '/api/customers') {
+      const keyword = String(url.searchParams.get('q') || '').trim().toLowerCase();
+      const results = keyword
+        ? store.customers.filter(item => {
+            const name = (item.name || '').toLowerCase();
+            const phone = normalizePhone(item.phone);
+            return name.includes(keyword) || phone.includes(keyword);
+          })
+        : store.customers;
+      sendJson(res, 200, results);
+      return;
+    }
+
+    const customerMatch = url.pathname.match(/^\/api\/customers\/([^/]+)$/);
+    if (method === 'GET' && customerMatch) {
+      const profile = getCustomerProfile(store, customerMatch[1]);
+      sendJson(res, 200, profile);
       return;
     }
 

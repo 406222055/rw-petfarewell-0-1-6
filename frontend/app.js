@@ -8,7 +8,11 @@ const state = {
   dashboard: null,
   statusFilter: 'all',
   activeOrderId: null,
-  actionType: null
+  actionType: null,
+  currentView: 'orders',
+  customerProfile: null,
+  highlightOrderId: null,
+  customerSummaries: null
 };
 
 const els = {
@@ -26,7 +30,17 @@ const els = {
   actionForm: document.querySelector('#actionForm'),
   dialogTitle: document.querySelector('#dialogTitle'),
   dialogBody: document.querySelector('#dialogBody'),
-  dialogSubmit: document.querySelector('#dialogSubmit')
+  dialogSubmit: document.querySelector('#dialogSubmit'),
+  ordersView: document.querySelector('#ordersView'),
+  customersView: document.querySelector('#customersView'),
+  customerSearch: document.querySelector('#customerSearch'),
+  customerSearchResults: document.querySelector('#customerSearchResults'),
+  customerProfile: document.querySelector('#customerProfile'),
+  profileName: document.querySelector('#profileName'),
+  profileContact: document.querySelector('#profileContact'),
+  profilePets: document.querySelector('#profilePets'),
+  profileOrders: document.querySelector('#profileOrders'),
+  profileClose: document.querySelector('#profileClose')
 };
 
 function formatDateTime(value) {
@@ -111,9 +125,10 @@ function renderOrders() {
     const followHtml = latestFollow.length
       ? latestFollow.map(item => `<li>${escapeHtml(item.content)}<br><small>${formatDateTime(item.createdAt)}</small></li>`).join('')
       : '<li>还没有关怀或交接记录</li>';
+    const highlightClass = state.highlightOrderId === order.id ? ' order-card-highlight' : '';
 
     return `
-      <article class="order-card">
+      <article class="order-card${highlightClass}" data-order-id="${escapeHtml(order.id)}" id="order-${escapeHtml(order.id)}">
         <div class="order-main">
           <div>
             <h3>${escapeHtml(order.pet.name)} · ${escapeHtml(order.customer.name)}</h3>
@@ -140,6 +155,20 @@ function renderOrders() {
       </article>
     `;
   }).join('');
+
+  if (state.highlightOrderId) {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`order-${state.highlightOrderId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    setTimeout(() => {
+      state.highlightOrderId = null;
+      const highlighted = document.querySelector('.order-card-highlight');
+      if (highlighted) highlighted.classList.remove('order-card-highlight');
+    }, 3500);
+  }
 }
 
 function render() {
@@ -266,6 +295,138 @@ els.orderList.addEventListener('click', event => {
   openDialog(button.dataset.action, button.dataset.id);
 });
 els.actionForm.addEventListener('submit', handleDialogSubmit);
+
+function switchView(view) {
+  state.currentView = view;
+  document.querySelectorAll('.view-tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.view === view);
+  });
+  els.ordersView.style.display = view === 'orders' ? '' : 'none';
+  els.customersView.style.display = view === 'customers' ? '' : 'none';
+  if (view === 'customers' && !els.customerSearch.value) {
+    loadAllCustomers();
+  }
+}
+
+document.querySelectorAll('.view-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchView(tab.dataset.view));
+});
+
+let searchTimer = null;
+
+async function loadAllCustomers() {
+  try {
+    const customers = await request('/api/customers');
+    renderCustomerResults(customers);
+  } catch (error) {
+    els.customerSearchResults.innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function searchCustomers(keyword) {
+  if (!keyword.trim()) {
+    await loadAllCustomers();
+    return;
+  }
+  try {
+    const customers = await request(`/api/customers?q=${encodeURIComponent(keyword.trim())}`);
+    renderCustomerResults(customers);
+  } catch (error) {
+    els.customerSearchResults.innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+function renderCustomerResults(customers) {
+  if (!customers.length) {
+    els.customerSearchResults.innerHTML = '<p class="empty">未找到匹配的家属</p>';
+    return;
+  }
+  els.customerSearchResults.innerHTML = customers.map(c => `
+    <button class="customer-result-item" data-customer-id="${escapeHtml(c.id)}">
+      <strong>${escapeHtml(c.name)}</strong>
+      <span>${escapeHtml(c.phone)}</span>
+    </button>
+  `).join('');
+}
+
+els.customerSearch.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => searchCustomers(els.customerSearch.value), 300);
+});
+
+els.customerSearchResults.addEventListener('click', event => {
+  const btn = event.target.closest('.customer-result-item');
+  if (!btn) return;
+  loadCustomerProfile(btn.dataset.customerId);
+});
+
+async function loadCustomerProfile(customerId) {
+  try {
+    state.customerProfile = await request(`/api/customers/${customerId}`);
+    renderCustomerProfile();
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+function renderCustomerProfile() {
+  const data = state.customerProfile;
+  if (!data) return;
+
+  els.customerProfile.style.display = '';
+  els.profileName.textContent = data.customer.name;
+
+  els.profileContact.innerHTML = `
+    <div><dt>联系电话</dt><dd>${escapeHtml(data.customer.phone)}</dd></div>
+    <div><dt>地址</dt><dd>${escapeHtml(data.customer.address || '未填写')}</dd></div>
+    <div><dt>备注</dt><dd>${escapeHtml(data.customer.note || '无')}</dd></div>
+  `;
+
+  if (!data.pets.length) {
+    els.profilePets.innerHTML = '<p class="empty">暂无宠物记录</p>';
+  } else {
+    els.profilePets.innerHTML = '<div class="pet-grid">' + data.pets.map(pet => `
+      <div class="pet-card">
+        <strong>${escapeHtml(pet.name)}</strong>
+        <span>${escapeHtml(pet.species)} ${escapeHtml(pet.breed || '')}</span>
+        <span>${escapeHtml(pet.age || '年龄未知')} · ${escapeHtml(pet.weight || '体重未知')}</span>
+      </div>
+    `).join('') + '</div>';
+  }
+
+  if (!data.orders.length) {
+    els.profileOrders.innerHTML = '<p class="empty">暂无订单记录</p>';
+  } else {
+    els.profileOrders.innerHTML = data.orders.map(order => `
+      <div class="profile-order-row" data-order-id="${escapeHtml(order.id)}">
+        <div class="profile-order-main">
+          <strong>${escapeHtml(order.pet.name)}</strong>
+          <span class="pill">${escapeHtml(order.package.name)}</span>
+          <span>${formatDateTime(order.appointmentAt)}</span>
+        </div>
+        <div class="profile-order-side">
+          <span class="pill">${escapeHtml(order.statusLabel)}</span>
+          <span>${money.format(order.amount)}</span>
+          <span class="profile-order-link">查看详情 →</span>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+els.profileClose.addEventListener('click', () => {
+  els.customerProfile.style.display = 'none';
+  state.customerProfile = null;
+});
+
+els.profileOrders.addEventListener('click', event => {
+  const row = event.target.closest('.profile-order-row');
+  if (!row) return;
+  const orderId = row.dataset.orderId;
+  state.highlightOrderId = orderId;
+  switchView('orders');
+  renderOrders();
+});
 
 loadDashboard().catch(error => {
   els.orderList.innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
